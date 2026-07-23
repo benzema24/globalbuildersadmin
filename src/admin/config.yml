@@ -4,7 +4,7 @@
 # ─────────────────────────────────────────────────────────────
 backend:
   name: github
-  repo: benzema24/globalbuilders      # << your GitHub user/repo
+  repo: benzema24/globalbuildersadmin
   branch: main
 
 media_folder: "src/images"            # where uploaded images are saved
