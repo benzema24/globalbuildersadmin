@@ -1,0 +1,123 @@
+# ─────────────────────────────────────────────────────────────
+#  Global Builders — Content Manager configuration
+#  Change GITHUB_USER/REPO below if the repository moves.
+# ─────────────────────────────────────────────────────────────
+backend:
+  name: github
+  repo: benzema24/globalbuilders      # << your GitHub user/repo
+  branch: main
+
+media_folder: "src/images"            # where uploaded images are saved
+public_folder: "/images"              # how the site refers to them
+
+collections:
+  # ═══════════════ SITE SETTINGS ═══════════════
+  - name: settings
+    label: "Site Settings"
+    files:
+      - name: general
+        label: "Company & Contact"
+        file: "src/_data/site.yml"
+        description: "Company name, homepage headline, statistics and contact details."
+        fields:
+          - { name: company,  label: "Company name", widget: string }
+          - { name: tagline,  label: "Tagline",      widget: string }
+          - name: hero
+            label: "Homepage headline"
+            widget: object
+            fields:
+              - { name: heading, label: "Main heading", widget: string }
+              - { name: lead,    label: "Intro paragraph", widget: text }
+          - name: stats
+            label: "Statistics"
+            widget: list
+            summary: "{{fields.value}}{{fields.suffix}} — {{fields.label}}"
+            fields:
+              - { name: value,  label: "Number", widget: number, value_type: int }
+              - { name: suffix, label: "Suffix (B+, %, bn…)", widget: string, required: false }
+              - { name: label,  label: "Description", widget: text }
+          - name: contact
+            label: "Contact details"
+            widget: object
+            fields:
+              - { name: address,        label: "Address", widget: string }
+              - { name: phone_display,  label: "Phone (as shown)", widget: string }
+              - { name: phone_link,     label: "Phone (dial format, e.g. +97126936991)", widget: string }
+              - { name: form_email,     label: "Where enquiry forms are sent", widget: string, hint: "Not shown publicly on the site." }
+          - name: footer
+            label: "Footer"
+            widget: object
+            fields:
+              - { name: blurb,     label: "Footer paragraph", widget: text }
+              - { name: copyright, label: "Copyright line", widget: string }
+
+  # ═══════════════ PROJECTS ═══════════════
+  - name: projects
+    label: "Projects"
+    files:
+      - name: all
+        label: "All Projects"
+        file: "src/_data/projects.yml"
+        description: "Add, edit, reorder or remove projects. Order here sets the order on the website."
+        fields:
+          - name: items
+            label: "Projects"
+            label_singular: "Project"
+            widget: list
+            summary: "{{fields.title}} — {{fields.region}}"
+            fields:
+              - { name: id,     label: "Web address name", widget: string, hint: "Lowercase, no spaces. Used for links, e.g. 'benghazi'." }
+              - { name: title,  label: "Project name", widget: string }
+              - { name: region, label: "Region / location label", widget: string }
+              - { name: tag,    label: "Short tag on the card spine", widget: string, required: false, hint: "e.g. '15M PAX Gateway'" }
+              - { name: summary, label: "One-line summary", widget: text }
+              - name: icon
+                label: "Icon"
+                widget: select
+                options:
+                  - { label: "Aviation (plane)", value: plane }
+                  - { label: "Buildings",        value: building }
+                  - { label: "Marine (anchor)",  value: anchor }
+                  - { label: "Roads",            value: road }
+              - { name: card_image, label: "Card photo", widget: image }
+              - name: bullets
+                label: "Key points (Scope / Role / Impact)"
+                widget: list
+                field: { name: text, label: "Point", widget: string }
+              - name: chips
+                label: "Tags"
+                widget: list
+                field: { name: text, label: "Tag", widget: string }
+              - { name: profile, label: "Show a full profile section?", widget: boolean, default: false }
+              - name: detail
+                label: "Full profile"
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - { name: eyebrow, label: "Small label above title", widget: string, required: false }
+                  - { name: title,   label: "Section title", widget: string, required: false }
+                  - { name: lead,    label: "Opening paragraph", widget: text, required: false }
+                  - name: paragraphs
+                    label: "Body paragraphs"
+                    widget: list
+                    required: false
+                    field: { name: text, label: "Paragraph", widget: text }
+                  - { name: hero_image, label: "Main photo", widget: image, required: false }
+                  - name: facts
+                    label: "Key facts"
+                    widget: list
+                    required: false
+                    summary: "{{fields.label}} — {{fields.value}}"
+                    fields:
+                      - { name: label, label: "Fact", widget: string }
+                      - { name: value, label: "Value", widget: string, required: false }
+                  - name: gallery
+                    label: "Photo gallery"
+                    widget: list
+                    required: false
+                    summary: "{{fields.caption}}"
+                    fields:
+                      - { name: image,   label: "Photo", widget: image }
+                      - { name: caption, label: "Caption", widget: string }
+                  - { name: has_video, label: "Include the project film?", widget: boolean, default: false, required: false }

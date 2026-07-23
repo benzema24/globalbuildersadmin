@@ -1,0 +1,30 @@
+{% macro gallery(p) %}
+<div id="gal-{{ p.id }}" class="gb-rv " style="margin-top:38px">
+<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px">
+<h3 style="font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#565C63">Project Gallery</h3>
+<span class="gal-count" style="font-size:13px;font-weight:700;letter-spacing:.08em;color:#8A9099">01 / {{ (p.detail.gallery|length + (1 if p.detail.has_video else 0)) | pad }}</span></div>
+<div class="gal-stage gb-visual" style="position:relative;aspect-ratio:16/7.6;border-radius:16px;overflow:hidden;background:#0E1B2A;transition:aspect-ratio .3s ease">
+<img class="gal-main" loading="lazy" src="{{ p.detail.gallery[0].image }}" alt="{{ p.detail.gallery[0].caption }}" style="width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s ease"/>
+{% if p.detail.has_video %}
+<video class="gal-video" controls loop muted playsinline preload="metadata" poster="/images/video-poster.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:#0E1B2A">
+<source src="/media/project-film.mp4" type="video/mp4"/></video>
+<button class="gal-play" type="button" aria-label="Play project film" style="position:absolute;inset:0;margin:auto;width:74px;height:74px;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.93);display:none;align-items:center;justify-content:center;box-shadow:0 10px 34px rgba(0,0,0,.34);transition:transform .25s ease,background .25s ease;z-index:4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#0E1B2A"/></svg></button>
+<button class="gal-sound" type="button" aria-label="Unmute video" style="position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;background:rgba(14,27,42,.62);display:none;align-items:center;justify-content:center;z-index:6;transition:background .25s ease"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="#FFFFFF"/><path d="m17 9 4 6M21 9l-4 6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg></button>
+{% endif %}
+<div class="gal-shade" style="position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(180deg,rgba(14,27,42,0),rgba(14,27,42,.72));pointer-events:none;z-index:2"></div>
+<span class="gal-cap" style="position:absolute;left:20px;bottom:16px;color:#FFFFFF;font-weight:700;font-size:15px;letter-spacing:.02em;text-shadow:0 1px 10px rgba(0,0,0,.45);z-index:3">{{ p.detail.gallery[0].caption }}</span>
+<button class="bia-nav gal-prev" type="button" style="left:14px;z-index:5" aria-label="Previous"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="bia-nav gal-next" type="button" style="right:14px;z-index:5" aria-label="Next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<div class="bia-thumbs" style="display:grid;grid-template-columns:repeat({{ p.detail.gallery|length + (1 if p.detail.has_video else 0) }},1fr);gap:10px;margin-top:12px;max-width:{{ 90 * (p.detail.gallery|length + (1 if p.detail.has_video else 0)) }}px">
+{% for g in p.detail.gallery %}
+<button class="bia-th{% if loop.first %} on{% endif %}" type="button" data-cap="{{ g.caption }}" aria-label="{{ g.caption }}"><img loading="lazy" src="{{ g.image }}" alt="{{ g.caption }}"/></button>
+{% endfor %}
+{% if p.detail.has_video %}
+<button class="bia-th" type="button" data-vid="1" data-cap="Project Film" aria-label="Project film" style="position:relative">
+<img loading="lazy" src="/images/video-thumb.jpg" alt="Project film"/>
+<span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(14,27,42,.34)">
+<span style="width:30px;height:30px;border-radius:50%;background:rgba(232,181,99,.95);display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="#FFFFFF"/></svg></span></span></button>
+{% endif %}
+</div></div>
+{% endmacro %}
